@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ug-15s stage</title>
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div class="noise"></div>
+
+  <header class="label"><i></i><span>使用与满足 · GS-GO 模型</span></header>
+
+  <div class="dim" id="dim">
+    <div class="world">
+      <div class="rig" id="rig">
+        <div class="grid"></div>
+
+        <svg class="wires" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" fill="none" stroke="#4C6390" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" fill="none" stroke="#9A4E62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <path class="w" d="M380 350 H470 V420"/>
+          <path class="w" d="M380 490 H470"/>
+          <path class="w" d="M470 420 H612" marker-end="url(#ah)"/>
+          <path class="w" d="M870 420 H1024" marker-end="url(#ah)"/>
+          <path class="w" d="M1250 420 H1384" marker-end="url(#ah)"/>
+          <path class="w fb" d="M1515 490 V660 H150 V350 H172" marker-end="url(#ahp)"/>
+
+          <path class="g" d="M380 350 H470 V420"/>
+          <path class="g" d="M380 490 H470"/>
+          <path class="g" d="M470 420 H612"/>
+          <path class="g" d="M870 420 H1024"/>
+          <path class="g" d="M1250 420 H1384"/>
+          <path class="g fb" d="M1515 490 V660 H150 V350 H172"/>
+        </svg>
+
+        <div class="box" id="bBelief">
+          <div class="face"><span class="bk">信念</span><em class="bs">它能给什么</em></div>
+        </div>
+
+        <div class="box" id="bEval">
+          <div class="face"><span class="bk">评价</span><em class="bs">它值多少</em></div>
+        </div>
+
+        <div class="box" id="bGs">
+          <div class="face">
+            <span class="bk">寻求的满足</span>
+            <b class="bv gold" id="vGs">0</b>
+            <em class="bs">GS</em>
+          </div>
+        </div>
+
+        <div class="box" id="bExp">
+          <div class="face"><span class="bk">媒介接触</span><em class="bs">实际使用</em></div>
+        </div>
+
+        <div class="box" id="bGo">
+          <div class="face">
+            <span class="bk">获得的满足</span>
+            <b class="bv teal" id="vGo">0</b>
+            <em class="bs">GO</em>
+          </div>
+        </div>
+
+        <div class="chip" id="chipDelta"><span>差额</span><b id="vDelta">−0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hook" id="hook">同一个 App，今晚为什么不灵了？</p>
+
+  <section class="formula" id="formula">
+    <i class="rule"></i>
+    <p class="fm">满足 <b>=</b> 实得 <b>−</b> 期望</p>
+    <p class="fm-sub">USES AND GRATIFICATIONS　·　Palmgreen &amp; Rayburn, 1985</p>
+    <p class="fm-note">80 / 64 / 66 为教学示例值，非实证数据</p>
+    <i class="rule"></i>
+  </section>
+
+  <p class="sub" id="sub"></p>
+  <div class="ticks" id="ticks"></div>
+</div>
+<script type="module" src="timeline.js"></script>
+</body>
+</html>

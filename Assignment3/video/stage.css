@@ -1,0 +1,309 @@
+/* 16:9 video canvas — 1920×1080.
+   Constraint: NO transition / @keyframes. Every frame is computed by renderAt(t). */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #070A16;
+  color: #EAF0FF;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage { position: absolute; inset: 0; overflow: hidden; }
+
+/* 极淡的环境光：紫 / 金 / 青三色，避免大面积死黑在投影上发灰 */
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(44% 38% at 16% 22%, rgba(139, 109, 214, .13), transparent 70%),
+    radial-gradient(42% 34% at 86% 16%, rgba(217, 178, 106, .10), transparent 70%),
+    radial-gradient(52% 44% at 68% 82%, rgba(91, 168, 201, .10), transparent 68%);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  background-image:
+    radial-gradient(1px 1px at 12% 24%, rgba(234,240,255,.36), transparent),
+    radial-gradient(1px 1px at 68% 12%, rgba(234,240,255,.28), transparent),
+    radial-gradient(1px 1px at 84% 46%, rgba(234,240,255,.32), transparent),
+    radial-gradient(1px 1px at 36% 72%, rgba(234,240,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 38%, rgba(234,240,255,.18), transparent),
+    radial-gradient(1px 1px at 8% 84%, rgba(234,240,255,.26), transparent),
+    radial-gradient(1px 1px at 92% 76%, rgba(234,240,255,.2), transparent);
+}
+
+/* 抖动噪点：暗部渐变不铺这层，x264 一编码就出色带 */
+.noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("noise.png");
+  background-size: 256px 256px;
+  opacity: .055;
+  mix-blend-mode: overlay;
+}
+
+.label {
+  position: absolute;
+  left: 140px;
+  top: 92px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 23px;
+  letter-spacing: .26em;
+  color: rgba(234, 240, 255, .40);
+}
+.label i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D97B96;
+}
+
+/* ——— 3D 场景 ——— */
+
+.dim { position: absolute; inset: 0; }
+
+.world {
+  position: absolute;
+  inset: 0;
+  perspective: 2100px;
+  perspective-origin: 50% 42%;
+}
+
+.rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 45%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* 地面网格：从模型下方铺开，向后倒下形成纵深 */
+.grid {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  top: 596px;
+  height: 2400px;
+  transform-origin: 50% 0;
+  transform: rotateX(74deg);
+  background-image:
+    linear-gradient(rgba(110, 146, 220, .21) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 146, 220, .21) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 50% 0%, #000 0%, rgba(0,0,0,.46) 38%, transparent 70%);
+  mask-image: radial-gradient(ellipse 56% 62% at 50% 0%, #000 0%, rgba(0,0,0,.46) 38%, transparent 70%);
+}
+
+/* 连线：底网常驻，流光逐段扫过 */
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.wires .w {
+  fill: none;
+  stroke: #36486E;
+  stroke-width: 1.6;
+  opacity: .85;
+}
+.wires .w.fb { stroke: #6B3546; }
+.wires .g {
+  fill: none;
+  stroke: #9FC2F0;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 34 260;
+  stroke-dashoffset: 260;
+  opacity: 0;
+}
+.wires .g.fb { stroke: #E08CA4; }
+
+/* 节点板：正面 + 逐层堆叠的实体厚度，旋转时随板一起倾斜 */
+.box {
+  position: absolute;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(158deg, rgba(31, 47, 88, .97), rgba(12, 20, 41, .98));
+  border: 1px solid rgba(138, 170, 232, .38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    3px 3px 0 #1D2E57,
+    6px 6px 0 #1A2749,
+    9px 9px 0 #16213E,
+    12px 12px 0 #121B33,
+    15px 15px 0 #0D1528,
+    18px 18px 0 #090F1C;
+}
+
+.bk {
+  font-size: 22px;
+  letter-spacing: .1em;
+  color: #DCE6FA;
+  white-space: nowrap;
+}
+.bs {
+  font-size: 14px;
+  letter-spacing: .18em;
+  color: rgba(188, 206, 238, .50);
+  font-style: normal;
+  margin-top: 7px;
+  white-space: nowrap;
+}
+.bv {
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 9px 0 5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+}
+.bv.gold { color: #E8C88C; }
+.bv.teal { color: #7FC4E0; }
+
+#bBelief { left: 180px; top: 302px; width: 200px; height: 96px; }
+#bEval   { left: 180px; top: 442px; width: 200px; height: 96px; }
+#bGs     { left: 620px; top: 350px; width: 250px; height: 140px; }
+#bExp    { left: 1030px; top: 350px; width: 220px; height: 140px; }
+#bGo     { left: 1390px; top: 350px; width: 250px; height: 140px; }
+
+#bGs .face { border-color: rgba(217, 178, 106, .52); }
+#bGo .face { border-color: rgba(127, 196, 224, .50); }
+
+/* 差额浮标 */
+.chip {
+  position: absolute;
+  left: 1088px;
+  top: 540px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 20px 11px;
+  border-radius: 999px;
+  background: rgba(62, 26, 41, .92);
+  border: 1px solid rgba(217, 123, 150, .46);
+  white-space: nowrap;
+}
+.chip span {
+  font-size: 15px;
+  letter-spacing: .2em;
+  color: rgba(238, 196, 208, .72);
+}
+.chip b {
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #EE8DA6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ——— 覆盖层 ——— */
+
+.hook {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 94px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.rule {
+  display: block;
+  width: 720px;
+  height: 1px;
+  background: rgba(234, 240, 255, .18);
+}
+
+.formula {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 54% 32% at 50% 50%,
+    rgba(7, 10, 22, .95) 0%, rgba(7, 10, 22, .72) 46%, rgba(7, 10, 22, .18) 72%, transparent 84%);
+}
+.fm {
+  margin: 0;
+  font-family: "SimSun", "Songti SC", serif;
+  font-size: 98px;
+  letter-spacing: .04em;
+  line-height: 1.2;
+}
+.fm b { color: #D9B26A; font-weight: 400; padding: 0 16px; }
+.fm-sub {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: .2em;
+  color: rgba(234, 240, 255, .40);
+}
+.fm-note {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: .14em;
+  color: rgba(234, 240, 255, .26);
+}
+
+.sub {
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  bottom: 172px;
+  margin: 0;
+  text-align: center;
+  font-size: 44px;
+  letter-spacing: .03em;
+  line-height: 1.4;
+  color: rgba(234, 240, 255, .95);
+  white-space: pre;
+}
+
+.ticks {
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  bottom: 92px;
+  height: 26px;
+  display: flex;
+  align-items: flex-end;
+}
+.ticks i {
+  flex: 1;
+  height: 10px;
+  margin-right: 3px;
+  background: rgba(234, 240, 255, .12);
+}
+.ticks i.on { background: #D9B26A; height: 22px; }

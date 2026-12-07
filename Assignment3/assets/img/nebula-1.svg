@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="星云意象：观测者在星盘前校准方位">
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#1B2350"/>
+      <stop offset="52%" stop-color="#0D1229"/>
+      <stop offset="100%" stop-color="#05070F"/>
+    </radialGradient>
+    <radialGradient id="cl1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B6DD6" stop-opacity=".55"/>
+      <stop offset="60%" stop-color="#5B45A0" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#5B45A0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cl1b" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9B26A" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#D9B26A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6DC"/>
+      <stop offset="38%" stop-color="#D9B26A" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#D9B26A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur1b"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg1)"/>
+
+  <!-- 星云团 -->
+  <ellipse cx="470" cy="270" rx="290" ry="200" fill="url(#cl1)" filter="url(#blur1)"/>
+  <ellipse cx="250" cy="380" rx="190" ry="140" fill="url(#cl1b)" filter="url(#blur1)" opacity=".7"/>
+
+  <!-- 星盘 -->
+  <g transform="translate(400 300)" stroke="#8B6DD6" fill="none" opacity=".78">
+    <circle r="168" stroke-opacity=".22" stroke-dasharray="2 8"/>
+    <circle r="128" stroke-opacity=".34"/>
+    <circle r="88" stroke-opacity=".5"/>
+    <circle r="48" stroke-opacity=".62"/>
+    <path d="M0-168V168M-168 0H168" stroke-opacity=".16"/>
+    <path d="M-119-119L119 119M119-119L-119 119" stroke-opacity=".12"/>
+    <!-- 刻度 -->
+    <g stroke-opacity=".45">
+      <path d="M0-168v-10M0 168v10M-168 0h-10M168 0h10"/>
+    </g>
+  </g>
+
+  <!-- 中心核 -->
+  <circle cx="400" cy="300" r="70" fill="url(#core1)"/>
+  <circle cx="400" cy="300" r="13" fill="#0A0E1F" stroke="#D9B26A" stroke-width="1.2"/>
+  <circle cx="400" cy="300" r="3.4" fill="#FFF6DC"/>
+
+  <!-- 校准准星 -->
+  <g stroke="#EAF0FF" stroke-opacity=".5" stroke-width="1" fill="none">
+    <path d="M400 200v-24M400 400v24M300 300h-24M500 300h24"/>
+    <circle cx="400" cy="300" r="212" stroke-opacity=".1" stroke-dasharray="1 10"/>
+  </g>
+
+  <!-- 星点 -->
+  <g fill="#EAF0FF">
+    <circle cx="120" cy="110" r="1.6" opacity=".7"/>
+    <circle cx="640" cy="90" r="1.2" opacity=".55"/>
+    <circle cx="700" cy="240" r="1.8" opacity=".6"/>
+    <circle cx="96" cy="300" r="1.1" opacity=".5"/>
+    <circle cx="180" cy="510" r="1.5" opacity=".6"/>
+    <circle cx="600" cy="520" r="1.3" opacity=".5"/>
+    <circle cx="520" cy="140" r="1" opacity=".45"/>
+    <circle cx="270" cy="120" r="1" opacity=".4"/>
+    <circle cx="745" cy="430" r="1.2" opacity=".45"/>
+    <circle cx="60" cy="450" r="1.4" opacity=".5"/>
+    <circle cx="360" cy="70" r="1" opacity=".35"/>
+    <circle cx="680" cy="330" r="2" opacity=".4"/>
+  </g>
+
+  <!-- 点缀光斑 -->
+  <circle cx="470" cy="270" r="3" fill="#D9B26A" filter="url(#blur1b)" opacity=".8"/>
+  <circle cx="250" cy="380" r="2.6" fill="#8B6DD6" filter="url(#blur1b)" opacity=".8"/>
+</svg>

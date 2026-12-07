@@ -1,0 +1,72 @@
+/* ============================================================
+   星际总览 · 主题变量
+   改风格只需要动这一个文件
+   ============================================================ */
+
+:root {
+  /* —— 深空底色 —— */
+  --bg-deep:      #070A16;
+  --bg-deep-2:    #04060F;
+  --bg-panel:     #0D1226;
+
+  /* —— 星云色（用于背景氛围层） —— */
+  --nebula-violet: #6B4FA8;
+  --nebula-magenta:#8E3A6B;
+  --nebula-cyan:   #2E5F7A;
+
+  /* —— 强调色 —— */
+  --ink:          #EAF0FF;   /* 浅星白：正文 */
+  --ink-dim:      rgba(234, 240, 255, 0.66);
+  --ink-faint:    rgba(234, 240, 255, 0.36);
+  --ink-meta:     rgba(234, 240, 255, 0.46);   /* 有信息量的小字：频率、表头、文献 */
+  --ink-ghost:    rgba(234, 240, 255, 0.20);   /* 纯装饰：英文副标、提示 */
+
+  /* —— 语义化文字层级（首屏 HUD 规格用） —— */
+  --t-primary:    #EAF0FF;                     /* 主标题 */
+  --t-secondary:  rgba(234, 240, 255, 0.66);   /* 副文案、标签 */
+  --t-weak:       rgba(234, 240, 255, 0.46);   /* 署名、提示 */
+
+  /* —— HUD 驾驶舱装饰 —— */
+  --line:         rgba(234, 240, 255, 0.14);   /* 边框、刻度线 */
+  --cp-cyan:      #4FC3F7;                     /* 扫描线、HUD 冷色 */
+  --cp-magenta:   #FF6B9D;                     /* 进度线尾色 */
+
+  /* —— 光效 —— */
+  --glow-soft:    rgba(139, 109, 214, 0.28);
+  --hairline:     rgba(234, 240, 255, 0.1);
+  --hairline-hi:  rgba(234, 240, 255, 0.22);
+
+  /* —— 四类信号（与 data.js 保持一致） —— */
+  --c-nav:  #D9B26A;   /* NAV 导航 · 信息 */
+  --c-comm: #5BA8C9;   /* COMM 联络 · 社交 */
+  --c-iff:  #9B7DE0;   /* IFF 信标 · 认同 */
+  --c-life: #D97B96;   /* LIFE 生态 · 娱乐 */
+
+  /* —— 字体 —— */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN",
+                "Songti SC", "STSong", "SimSun", serif;
+  --font-sans:  "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
+                "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono:  "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* —— 动效：全站唯一缓动曲线 —— */
+  --ease: cubic-bezier(0.22, 0.9, 0.24, 1);
+  --dur:  0.55s;
+  --dur-slow: 1.1s;
+
+  /* —— 间距 —— */
+  --gap-1: 8px;
+  --gap-2: 16px;
+  --gap-3: 24px;
+  --gap-4: 40px;
+  --gap-5: 64px;
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0.001s; --dur-slow: 0.001s; }
+}
